@@ -9,3 +9,6 @@ enchants:
   withering:
     enabled: true
     max-level: 2
+  freezing:
+    enabled: true
+    max-level: 2

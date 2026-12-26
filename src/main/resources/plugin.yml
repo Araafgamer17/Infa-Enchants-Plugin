@@ -5,7 +5,7 @@ api-version: "26.3"
 commands:
   infaenchant:
     description: Apply a custom server-side enchantment to your held item
-    usage: /<command> <gathering|autosmelt|withering> <level>
+    usage: /<command> <gathering|autosmelt|withering|freezing> <level>
     permission: infaenchants.admin
 permissions:
   infaenchants.admin:

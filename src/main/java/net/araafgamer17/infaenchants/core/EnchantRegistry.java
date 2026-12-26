@@ -2,12 +2,17 @@ package net.araafgamer17.infaenchants.core;
 
 import net.araafgamer17.infaenchants.InfaEnchantsPlugin;
 import net.araafgamer17.infaenchants.enchants.AutoSmeltEnchant;
+import net.araafgamer17.infaenchants.enchants.FreezingEnchant;
 import net.araafgamer17.infaenchants.enchants.GatheringEnchant;
 import net.araafgamer17.infaenchants.enchants.WitheringEnchant;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.Map;
 
 public final class EnchantRegistry {
     private final Map<String, CustomEnchant> enchants = new LinkedHashMap<>();
@@ -16,6 +21,7 @@ public final class EnchantRegistry {
         register(new GatheringEnchant(plugin));
         register(new AutoSmeltEnchant(plugin));
         register(new WitheringEnchant(plugin));
+        register(new FreezingEnchant(plugin));
     }
 
     private void register(CustomEnchant enchant) {
@@ -37,9 +43,14 @@ public final class EnchantRegistry {
         return pdc.getOrDefault(enchant.getKey(), PersistentDataType.INTEGER, 0);
     }
 
-    public void apply(ItemStack item, CustomEnchant enchant, int level) {
-        if (enchant == null || item == null || item.isEmpty()) return;
+    public boolean apply(ItemStack item, CustomEnchant enchant, int level) {
+        if (enchant == null || item == null || item.isEmpty()) return false;
         int clamped = Math.max(0, Math.min(level, enchant.getMaxLevel()));
+
+        if (clamped > 0 && "freezing".equals(enchant.getId()) && FreezingEnchant.hasFireAspect(item)) {
+            return false;
+        }
+
         item.editMeta(meta -> {
             var pdc = meta.getPersistentDataContainer();
             if (clamped == 0) {
@@ -52,6 +63,7 @@ public final class EnchantRegistry {
 
         boolean hasCustomEnchants = !getActiveEnchants(item).isEmpty();
         item.editMeta(meta -> meta.setEnchantmentGlintOverride(hasCustomEnchants ? true : null));
+        return true;
     }
 
     public Map<CustomEnchant, Integer> getActiveEnchants(ItemStack item) {
