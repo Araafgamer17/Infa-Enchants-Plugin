@@ -1,0 +1,12 @@
+name: InfaEnchants
+version: 0.1.0
+main: net.araafgamer17.infaenchants.InfaEnchantsPlugin
+api-version: "26.3"
+commands:
+  infaenchant:
+    description: Apply a custom server-side enchantment to your held item
+    usage: /<command> <gathering|autosmelt|withering> <level>
+    permission: infaenchants.admin
+permissions:
+  infaenchants.admin:
+    default: op

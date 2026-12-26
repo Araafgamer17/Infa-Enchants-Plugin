@@ -1,0 +1,11 @@
+# Infa-Enchants configuration
+enchants:
+  gathering:
+    enabled: true
+    max-level: 1
+  autosmelt:
+    enabled: true
+    max-level: 1
+  withering:
+    enabled: true
+    max-level: 2
